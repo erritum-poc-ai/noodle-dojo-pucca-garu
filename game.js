@@ -47,8 +47,22 @@
       setTimeout(() => box.classList.remove("attacking"), 220);
     }
   };
-  $("cpuMode").onclick = () => { state.mode = "cpu"; $("cpuMode").classList.add("selected"); $("twoMode").classList.remove("selected"); };
-  $("twoMode").onclick = () => { state.mode = "two"; $("twoMode").classList.add("selected"); $("cpuMode").classList.remove("selected"); };
+  const syncMouseControls = () => document.querySelectorAll('[data-player="1"]').forEach(button => { button.disabled = state.mode === "cpu"; });
+  $("cpuMode").onclick = () => { state.mode = "cpu"; $("cpuMode").classList.add("selected"); $("twoMode").classList.remove("selected"); syncMouseControls(); };
+  $("twoMode").onclick = () => { state.mode = "two"; $("twoMode").classList.add("selected"); $("cpuMode").classList.remove("selected"); syncMouseControls(); };
+  document.querySelectorAll(".mouse-actions button").forEach(button => {
+    button.addEventListener("click", () => move(Number(button.dataset.player), button.dataset.action));
+  });
+  [0, 1].forEach(idx => {
+    const fighter = $(`sprite${idx + 1}`);
+    fighter.addEventListener("click", () => { if (idx === 0 || state.mode === "two") move(idx, "attack"); });
+    fighter.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        if (idx === 0 || state.mode === "two") move(idx, "attack");
+      }
+    });
+  });
   $("startBtn").onclick = () => {
     if (state.score.some(x => x >= 3)) { state.score = [0, 0]; state.round = 1; state.snacks = 0; }
     else if (state.health.some(x => x < 100)) state.round++;
@@ -78,5 +92,6 @@
     if (!state.running || state.mode !== "cpu") return;
     if (Math.random() < .28) move(1, Math.random() < .18 ? "jump" : "attack");
   }, 620);
+  syncMouseControls();
   update();
 })();

@@ -23,22 +23,22 @@
         <article class="fighter pucca-side">
           <div class="fighter-heading"><span class="fighter-name">PUCCA</span><span class="fighter-tag">THE NOODLE NINJA</span></div>
           <div class="health"><div id="health1"></div></div>
-          <div class="sprite-wrap" id="sprite1"><div class="sprite pucca"><i class="bun left"></i><i class="bun right"></i><i class="face"><b class="eye one"></b><b class="eye two"></b><b class="blush"></b><b class="smile"></b></i><i class="body"></i><i class="arm"></i><i class="leg one"></i><i class="leg two"></i></div><span class="impact">POW!</span></div>
+          <div class="sprite-wrap" id="sprite1" role="button" tabindex="0" aria-label="Click or tap Pucca to strike"><div class="sprite pucca"><i class="bun left"></i><i class="bun right"></i><i class="face"><b class="eye one"></b><b class="eye two"></b><b class="blush"></b><b class="smile"></b></i><i class="body"></i><i class="arm"></i><i class="leg one"></i><i class="leg two"></i></div><span class="impact">POW!</span></div>
           <div class="score"><b id="score1">0</b><span>WINS</span></div>
         </article>
         <div class="versus">VS<span>✦</span></div>
         <article class="fighter garu-side">
           <div class="fighter-heading"><span class="fighter-name">GARU</span><span class="fighter-tag">THE QUIET SHADOW</span></div>
           <div class="health"><div id="health2"></div></div>
-          <div class="sprite-wrap" id="sprite2"><div class="sprite garu"><i class="hood"></i><i class="face"><b class="eye one"></b><b class="eye two"></b><b class="brow"></b></i><i class="body"></i><i class="arm"></i><i class="leg one"></i><i class="leg two"></i></div><span class="impact">WHAM!</span></div>
+          <div class="sprite-wrap" id="sprite2" role="button" tabindex="0" aria-label="Click or tap Garu to strike"><div class="sprite garu"><i class="hood"></i><i class="face"><b class="eye one"></b><b class="eye two"></b><b class="brow"></b></i><i class="body"></i><i class="arm"></i><i class="leg one"></i><i class="leg two"></i></div><span class="impact">WHAM!</span></div>
           <div class="score"><b id="score2">0</b><span>WINS</span></div>
         </article>
       </div>
       <div class="arena-footer"><span>🥟 <b id="snacks">0</b> dumplings saved</span><button id="startBtn" class="start">START ROUND <span>→</span></button><span>BEST OF 5</span></div>
     </section>
     <section class="controls">
-      <div><span class="control-icon">⌨</span><div><h3>Pucca’s moves</h3><p><kbd>A</kbd> move left <kbd>D</kbd> move right</p><p><kbd>W</kbd> jump <kbd>F</kbd> noodle strike</p></div></div>
-      <div><span class="control-icon">🎮</span><div><h3>Garu’s moves</h3><p><kbd>←</kbd> left <kbd>→</kbd> right</p><p><kbd>↑</kbd> jump <kbd>/</kbd> ninja strike</p></div></div>
+      <div><span class="control-icon">⌨</span><div><h3>Pucca’s moves</h3><p><kbd>A</kbd> move left <kbd>D</kbd> move right</p><p><kbd>W</kbd> jump <kbd>F</kbd> noodle strike</p><div class="mouse-actions" aria-label="Pucca mouse controls"><button data-player="0" data-action="left" aria-label="Pucca move left">←</button><button data-player="0" data-action="right" aria-label="Pucca move right">→</button><button data-player="0" data-action="jump">Jump</button><button data-player="0" data-action="attack">Strike!</button></div></div></div>
+      <div><span class="control-icon">🎮</span><div><h3>Garu’s moves</h3><p><kbd>←</kbd> left <kbd>→</kbd> right</p><p><kbd>↑</kbd> jump <kbd>/</kbd> ninja strike</p><div class="mouse-actions" aria-label="Garu mouse controls"><button data-player="1" data-action="left" aria-label="Garu move left">←</button><button data-player="1" data-action="right" aria-label="Garu move right">→</button><button data-player="1" data-action="jump">Jump</button><button data-player="1" data-action="attack">Strike!</button></div></div></div>
       <div class="tip"><span>✨</span><p><b>Quick tip</b><br>Time your strike while your rival is close. A well-timed jump can dodge an incoming hit!</p></div>
     </section>
     <footer>Made for friendly competition · No dumplings were harmed in this dojo</footer>

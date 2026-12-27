@@ -1,6 +1,6 @@
 (() => {
   const $ = id => document.getElementById(id);
-  const state = { mode: "cpu", running: false, health: [100, 100], score: [0, 0], round: 1, snacks: 0, lastHit: [0, 0], jumping: [false, false], sound: false };
+  const state = { mode: "cpu", running: false, health: [100, 100], score: [0, 0], round: 1, snacks: 0, lastHit: [0, 0], jumping: [false, false], position: [0, 0], sound: false };
   const keyDown = new Set();
   const update = () => {
     $("health1").style.width = `${state.health[0]}%`;
@@ -33,6 +33,10 @@
   const move = (idx, dir) => {
     const box = $(`sprite${idx + 1}`);
     box.classList.toggle("attacking", dir === "attack");
+    if (dir === "left" || dir === "right") {
+      state.position[idx] = Math.max(-70, Math.min(70, state.position[idx] + (dir === "left" ? -20 : 20)));
+      box.style.translate = `${state.position[idx]}px 0`;
+    }
     if (dir === "jump") {
       if (state.jumping[idx]) return;
       state.jumping[idx] = true; box.classList.add("jump");

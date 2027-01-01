@@ -1,0 +1,6 @@
+{
+  "name": "site-validation",
+  "private": true,
+  "scripts": { "test": "node --check ../../game.js && node --test site.test.mjs" },
+  "devDependencies": { "playwright-core": "1.66.1" }
+}

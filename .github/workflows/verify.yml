@@ -2,8 +2,7 @@ name: Verify site
 on:
   pull_request:
   merge_group:
-  push:
-    branches: [main]
+  workflow_call:
 
 permissions:
   contents: read
@@ -29,3 +28,10 @@ jobs:
           npm ci --ignore-scripts
           npm audit
           npm test
+      - name: Stage public files
+        run: |
+          mkdir _site
+          cp -R index.html style.css game.js favicon.svg fonts _site/
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site

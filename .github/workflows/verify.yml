@@ -3,12 +3,18 @@ on:
   pull_request:
   merge_group:
   workflow_call:
+    outputs:
+      artifact_id:
+        description: Pages artifact from this verified build
+        value: ${{ jobs.browser.outputs.artifact_id }}
 
 permissions:
   contents: read
 
 jobs:
   browser:
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact_id }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -32,6 +38,7 @@ jobs:
         run: |
           mkdir _site
           cp -R index.html style.css game.js favicon.svg fonts _site/
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+      - id: upload
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site
